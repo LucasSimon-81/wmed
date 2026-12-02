@@ -3,7 +3,7 @@
   "use strict";
   var API = "https://mmeacxrkrnjidjqdnoqb.supabase.co/rest/v1/lista_espera";
   var KEY = "sb_publishable_-wmRL1rvm6XHSx86H7c2Wg_Rkwqnf6C";
-  var CONSENT_VERSION = "2026-12-01";
+  var CONSENT_VERSION = "2026-12-02";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
@@ -317,7 +317,7 @@
     if(document.getElementById("f-emp").value){ done(vNome, false); return; } // robô preencheu o campo escondido
 
     var tam = form.querySelector('input[name="tamanho"]:checked');
-    var conv = true; // todo envio é pedido de demonstração
+    var conv = document.getElementById("f-conv").checked;
     var body = { nome:vNome, especialidade:vEsp, whatsapp:vZap, email: vMail || null, tamanho: tam ? tam.value : null, quer_conversa: conv, consentimento_versao: CONSENT_VERSION, origem: origin() };
 
     send.disabled = true; var label = send.textContent; send.textContent = "Enviando...";
@@ -326,7 +326,7 @@
       var r = await fetch(API, { method:"POST", headers:{ "apikey":KEY, "Authorization":"Bearer "+KEY, "Content-Type":"application/json", "Prefer":"return=minimal" }, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined });
       clearTimeout(timer);
       if(r.status===201 || r.status===204){ done(vNome, conv); return; }
-      if(r.status===409){ showMsg("soft","Esse WhatsApp já pediu uma demonstração. A gente chama você em breve."); }
+      if(r.status===409){ showMsg("soft","Esse WhatsApp já está na lista de espera. A gente fala com você em breve."); }
       else if(r.status===400){ showMsg("bad","Algum campo não passou na conferência. Revise o número e o e-mail e tente de novo."); }
       else { showMsg("bad","Não conseguimos registrar agora. Tente de novo em instantes."); }
     }catch(e){
@@ -342,7 +342,8 @@
     var d = el("div","done"); d.setAttribute("tabindex","-1");
     var ic = el("div","ok-ic"); ic.appendChild(svg('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')); d.appendChild(ic);
     d.appendChild(el("h3",null,"Recebido, "+nome.split(" ")[0]+"."));
-    d.appendChild(el("p",null,"Alguém da equipe chama você no WhatsApp em até 1 dia útil para marcar a demonstração."));
+    d.appendChild(el("p",null,"Você está na lista de espera da WMED. Vamos falar com você pelo WhatsApp em até 1 dia útil."));
+    d.appendChild(el("p",null, conv ? "Como você quer ver funcionando, já vamos sugerir horários para a conversa." : "Se quiser ver o sistema funcionando, é só pedir quando a gente chamar."));
     card.appendChild(d); d.focus();
   }
 

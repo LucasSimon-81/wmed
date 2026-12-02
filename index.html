@@ -12,13 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="site.css?v=e9c2ab4f">
+<link rel="stylesheet" href="site.css?v=15dcc37a">
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="index.html" aria-label="WMED, início">wmed<i>.</i></a>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav class="nav" id="nav" aria-label="Principal"><a href="index.html" aria-current="page">Início</a><a href="acompanhamento.html">Acompanhamento</a><a href="funcionalidades.html">Funcionalidades</a><a href="metodo.html">O método</a><a href="quem-somos.html">Quem somos</a><a href="perguntas.html">Perguntas</a><a class="btn btn-primary" href="index.html#lista">Ver funcionando</a></nav>
+  <nav class="nav" id="nav" aria-label="Principal"><a href="index.html" aria-current="page">Início</a><a href="acompanhamento.html">Acompanhamento</a><a href="funcionalidades.html">Funcionalidades</a><a href="metodo.html">O método</a><a href="quem-somos.html">Quem somos</a><a href="perguntas.html">Perguntas</a><a class="btn btn-primary" href="index.html#lista">Entrar na lista</a></nav>
 </div></header>
 <main>
 <section class="vhero" id="topo">
@@ -30,7 +30,7 @@
       <h1>Seus pacientes melhoram mais. <em>O seu consultório fatura mais.</em></h1>
       <p class="sub">A WMED junta uma secretária digital com inteligência artificial, que transforma interessados em consultas e cuida de cada paciente, a um painel que mostra a evolução de cada tratamento.</p>
       <div class="hero-cta">
-        <a class="btn btn-green" href="#lista">Quero ver funcionando</a>
+        <a class="btn btn-green" href="#lista">Entrar na lista de espera</a>
         <a class="more light" href="#conversa">Ver uma conversa inteira</a>
       </div>
     </div>
@@ -174,14 +174,13 @@
         <li><b>Implantação feita por nós</b></li>
         <li><b>Contato direto com os fundadores</b></li>
         <li><b><em>+3.500</em> pacientes em tratamento na operação dos fundadores</b></li>
-        <li><b>Testada todos os dias na nossa própria operação</b></li>
+        <li><b>Validada por mais de um ano numa operação com centenas de pacientes por mês</b></li>
         <li><b>Réguas baseadas nas diretrizes de cada especialidade</b></li>
       </ul>
     </div>
     <div class="form-card" id="formCard">
 <form id="form" novalidate>
-          <h3>Agende uma demonstração</h3>
-          <p class="form-sub">20 minutos por vídeo, com o sistema funcionando na tela.</p>
+          <h3>Entrar na lista de espera</h3>
           <div class="field">
             <label for="f-nome">Seu nome</label>
             <input type="text" id="f-nome" name="nome" autocomplete="name" maxlength="120" required>
@@ -214,8 +213,12 @@
               <label><input type="radio" name="tamanho" id="t4" value="mais_800"><span>Mais de 800</span></label>
             </div>
           </fieldset>
+          <label class="check" for="f-conv">
+            <input type="checkbox" id="f-conv" name="quer_conversa">
+            <span><b>Quero ver funcionando</b><small>Uma conversa de 20 minutos por vídeo, com o sistema na tela.</small></span>
+          </label>
           <div class="hp" aria-hidden="true"><label for="f-emp">Empresa</label><input type="text" id="f-emp" name="empresa" tabindex="-1" autocomplete="off"></div>
-          <button class="btn btn-primary submit" type="submit" id="send">Quero ver funcionando</button>
+          <button class="btn btn-primary submit" type="submit" id="send">Entrar na lista de espera</button>
           <p class="legal">Ao enviar, você concorda com o <button type="button" class="linkish" data-open-privacy>aviso de privacidade</button>. Nenhum dado de paciente é pedido.</p>
           <div id="formMsg" role="status" aria-live="polite"></div>
         </form>
@@ -230,28 +233,28 @@
   <nav aria-label="Rodapé"><button type="button" class="linkish" style="color:var(--band-mute)" data-open-privacy>Aviso de privacidade</button><a href="perguntas.html">Perguntas</a></nav>
   <span>Acompanhamento de pacientes para consultórios. 2026.</span>
 </div></footer>
-<div class="mbar" id="mbar"><a class="btn btn-primary" href="#lista">Quero ver funcionando</a></div>
+<div class="mbar" id="mbar"><a class="btn btn-primary" href="#lista">Entrar na lista de espera</a></div>
 <dialog id="privacy" aria-labelledby="privacy-title">
-  <div class="dlg-head"><h3 id="privacy-title">Aviso de privacidade do pedido de demonstração</h3><button class="dlg-x" type="button" id="privacyClose" aria-label="Fechar">&times;</button></div>
+  <div class="dlg-head"><h3 id="privacy-title">Aviso de privacidade da lista de espera</h3><button class="dlg-x" type="button" id="privacyClose" aria-label="Fechar">&times;</button></div>
   <div class="dlg-body">
-    <p style="margin-top:14px">Versão de 1º de dezembro de 2026. Este aviso vale só para os pedidos de demonstração desta página.</p>
+    <p style="margin-top:14px">Versão de 2 de dezembro de 2026. Este aviso vale só para a lista de espera desta página.</p>
     <h4>Quem cuida dos seus dados</h4>
     <p>WMED Serviços Ltda., CNPJ 52.387.940/0001-89, com sede na Avenida Prefeito Osmar Cunha, 416, sala 1108, Centro, Florianópolis/SC, CEP 88015-100. Contato para qualquer assunto de privacidade: contato@weedmed.com.br.</p>
     <h4>O que guardamos</h4>
-    <ul><li>Nome, especialidade e WhatsApp.</li><li>E-mail e tamanho do consultório, se você informar.</li><li>O link pelo qual você chegou, quando ele tiver identificação de campanha.</li><li>A data, a hora e a versão deste aviso no momento do envio.</li></ul>
+    <ul><li>Nome, especialidade e WhatsApp.</li><li>E-mail e tamanho do consultório, se você informar.</li><li>Se você pediu uma conversa para ver o sistema funcionando.</li><li>O link pelo qual você chegou, quando ele tiver identificação de campanha.</li><li>A data, a hora e a versão deste aviso no momento do envio.</li></ul>
     <p>Não pedimos nenhum dado de paciente.</p>
     <h4>Para que usamos</h4>
     <p>Para falar com você sobre a WMED e a condição desta etapa, a seu pedido, antes de qualquer contratação (Lei 13.709/2018, art. 7º, V). Não vendemos nem emprestamos seus dados, e não mandamos propaganda de terceiros.</p>
     <h4>Onde ficam e por quanto tempo</h4>
-    <p>Num banco de dados com acesso restrito, em servidores em São Paulo, operado pela Supabase. Guardamos por até 12 meses ou até você pedir para sair, o que vier primeiro.</p>
+    <p>Num banco de dados com acesso restrito, em servidores em São Paulo, operado pela Supabase. Uma cópia de cada inscrição vai por e-mail para a nossa equipe, pelo serviço Resend, nos Estados Unidos. Guardamos por até 12 meses ou até você pedir para sair, o que vier primeiro.</p>
     <h4>Seus direitos</h4>
-    <p>Você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados, ou para não receber mais contato, pelo contato acima ou respondendo a qualquer mensagem nossa. Também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+    <p>Você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados, ou para sair da lista, pelo contato acima ou respondendo a qualquer mensagem nossa. Também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
     <h4>Cookies</h4>
     <p>Esta página não usa cookies de rastreamento nem de publicidade.</p>
   </div>
 </dialog>
 
 
-<script src="site.js?v=e9c2ab4f"></script><script src="painel.js?v=e9c2ab4f"></script>
+<script src="site.js?v=15dcc37a"></script><script src="painel.js?v=15dcc37a"></script>
 </body>
 </html>
