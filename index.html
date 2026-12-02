@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WMED: seus pacientes melhoram mais, o seu consultório fatura mais</title>
+<meta name="description" content="A WMED atende, agenda e acompanha cada paciente pelo WhatsApp e mostra ao médico a evolução do tratamento.">
+<meta name="theme-color" content="#fbfcfb">
+<meta property="og:title" content="WMED: seus pacientes melhoram mais, o seu consultório fatura mais">
+<meta property="og:description" content="A WMED atende, agenda e acompanha cada paciente pelo WhatsApp e mostra ao médico a evolução do tratamento.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="WMED, início">wmed<i>.</i></a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Principal"><a href="index.html" aria-current="page">Início</a><a href="acompanhamento.html">Acompanhamento</a><a href="funcionalidades.html">Funcionalidades</a><a href="metodo.html">O método</a><a href="quem-somos.html">Quem somos</a><a href="perguntas.html">Perguntas</a><a class="btn btn-primary" href="index.html#lista">Ver funcionando</a></nav>
+</div></header>
+<main>
+<section class="vhero" id="topo">
+  <video class="vhero-bg" autoplay muted loop playsinline preload="metadata" poster="midia/topo.jpg" aria-hidden="true"><source src="midia/topo.mp4" type="video/mp4"></video>
+  <div class="vhero-shade" aria-hidden="true"></div>
+  <div class="wrap vhero-grid">
+    <div class="vhero-copy">
+      <p class="vhero-for">Para consultórios e clínicas independentes</p>
+      <h1>Seus pacientes melhoram mais. <em>O seu consultório fatura mais.</em></h1>
+      <p class="sub">A WMED junta uma secretária digital com inteligência artificial, que transforma interessados em consultas e cuida de cada paciente, a um painel que mostra a evolução de cada tratamento.</p>
+      <div class="hero-cta">
+        <a class="btn btn-green" href="#lista">Quero ver funcionando</a>
+        <a class="more light" href="#conversa">Ver uma conversa inteira</a>
+      </div>
+    </div>
+    <div class="vcard">
+      <div class="vcard-h"><span class="vcard-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Secretária WMED</div>
+      <p id="vcardTxt" aria-live="polite">Dona Marta, o seu tratamento prevê retorno a cada 30 dias, e hoje é o dia 26. Posso confirmar com a Dra. Helena na quinta, às 9h30?</p>
+      <div class="vcard-sit" id="vcardSit" role="group" aria-label="Escolha uma situação"></div>
+    </div>
+  </div>
+</section>
+
+<section id="conversa" class="conv">
+  <div class="wrap conv-grid">
+    <div>
+      <h2>Veja uma conversa inteira.</h2>
+      <p class="lead">Do primeiro contato, às 23h, ao acompanhamento depois de 30 dias. A secretária ouve áudio, lê a receita, cobra a consulta e passa para o médico tudo que é assunto clínico.</p>
+    </div>
+    <div class="stage" aria-label="Demonstração de uma conversa">
+      <div class="demo-tabs" role="tablist" aria-label="Momentos do atendimento">
+        <button class="demo-tab" role="tab" aria-selected="true" data-scene="contato">Primeiro contato</button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-scene="pre">Antes da consulta</button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-scene="pos">Depois da consulta</button>
+        <button class="demo-tab" role="tab" aria-selected="false" data-scene="entre">Acompanhamento</button>
+      </div>
+      <div class="demo-stage">
+        <div class="notes" id="notes" aria-live="polite"></div>
+        <div class="phone"><div class="screen">
+          <div class="chat-head"><div class="av">HP</div><div><b>Consultório Dra. Helena Prado</b><small>assistente virtual, responde 24h</small></div></div>
+          <div class="chat" id="chat" role="log" aria-label="Conversa de exemplo"></div>
+        </div></div>
+      </div>
+      <div class="demo-foot"><button type="button" id="replay">Ver de novo</button></div>
+    
+  </div>
+</section>
+
+<section class="problem">
+  <div class="wrap">
+    <h2>Depois da consulta, o paciente fica sozinho com o tratamento.</h2>
+    <p class="lead">Ele tem uma dúvida e não quer incomodar, ou sente um efeito do remédio e para de tomar por conta própria. Você só fica sabendo no retorno, quando ele volta.</p>
+    <div class="facts f3">
+      <div><b>65%</b><p>dos médicos falam com pacientes por mensagem fora do horário, e mais da metade deles faz isso todos os dias.</p><span class="src">APM, 2020, via <a href="https://www.mobiletime.com.br/noticias/10/03/2020/whatsapp-vira-meio-de-atendimento-para-65-dos-medicos-brasileiros/" target="_blank" rel="noopener">Mobile Time</a></span></div>
+      <div><b>1 em 3</b><p>agendamentos online acontece antes das 9h ou depois das 18h, com o consultório fechado.</p><span class="src">Doctoralia, 2025, via <a href="https://medicinasa.com.br/paciente-digital-25" target="_blank" rel="noopener">Medicina S/A</a></span></div>
+      <div><b>36%</b><p>mais pacientes seguem o remédio como foi prescrito quando recebem mensagens durante o tratamento.</p><span class="src">Revisão de 16 estudos, Thakkar e colegas, <a href="https://www.ehidc.org/sites/default/files/resources/files/Thakkar%202016%20JAMA%20text%20messaging%20meta%20analysis.pdf" target="_blank" rel="noopener">JAMA Internal Medicine, 2016</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="painel">
+  <div class="wrap">
+    <div class="head">
+      <h2>Você acompanha cada tratamento sem depender da próxima consulta.</h2>
+      <p class="lead">Paciente bem acompanhado segue o tratamento, volta e indica você. O paciente responde perguntas curtas pelo WhatsApp. As respostas viram este painel. Experimente: troque de paciente, passe pelos pontos do gráfico, mude o limite de alerta.</p>
+    </div>
+  </div>
+  <div class="wrap wide">
+    <div class="mac rv">
+      <div class="mac-screen"><div class="mac-display"><div class="app" id="painelDemo"></div></div></div>
+      <div class="mac-hinge"></div>
+      <div class="mac-deck" aria-hidden="true"><div class="mac-keys"></div><div class="mac-pad"></div></div>
+      <div class="mac-lip"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="fine" style="margin-top:22px"><a class="more" href="acompanhamento.html">Ver como o acompanhamento é montado</a></p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="pitch flip">
+      <div class="agenda rv" role="img" aria-label="Ilustração de agenda: uma desistência às 10h é preenchida pela fila de encaixe">
+        <div class="slot"><span class="h">09:00</span><div><b>Paulo R.</b><small>confirmou ontem às 18h12</small></div></div>
+        <div class="slot swap"><span class="h">10:00</span><div><b><span class="strike">Carla M.</span> Rafael T.</b><small>Carla avisou às 7h40 que não viria. A vaga foi para a fila e Rafael confirmou às 7h52.</small></div></div>
+        <div class="slot"><span class="h">11:00</span><div><b>Júlia F.</b><small>pagou a consulta por Pix na conversa</small></div></div>
+        
+      </div>
+      <div>
+        <h2>Agenda, pagamento e lembretes funcionam sem depender de alguém no consultório.</h2>
+        <p class="lead">A WMED atende 24 horas, marca a consulta direto no seu Google Agenda, cobra, lembra, remarca e oferece ao paciente uma área própria. Você pode usar tudo ou só a parte que falta no sistema que já tem.</p>
+        <a class="more" href="funcionalidades.html">Ver tudo o que vem incluído</a>
+      </div>
+    </div>
+
+    <div class="pitch">
+      <div>
+        <h2>A secretária passa para você o que é assunto de médico.</h2>
+        <p class="lead">Ela não dá diagnóstico nem promete resultado. Cada mudança é testada com conversas reais antes de chegar aos seus pacientes, e a nossa equipe confere se todos foram atendidos.</p>
+        <a class="more" href="metodo.html">Entender o método</a>
+      </div>
+      <div class="six rv">
+        <b>Seis cuidados que um robô de agendamento não tem</b>
+        <ol>
+          <li>Fala com cada paciente na hora dele</li>
+          <li>Chama você quando o assunto é clínico</li>
+          <li>Não promete o que não pode</li>
+          <li>Erro corrigido não volta</li>
+          <li>Nada muda sem ser testado antes</li>
+          <li>Tem gente conferindo se cada paciente foi atendido</li>
+        </ol>
+        <a class="more" href="metodo.html">Ver como cada um funciona</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="comparativo" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2>O que cada opção resolve.</h2></div>
+    <div class="cmp-scroll rv"><table class="cmp">
+      <thead><tr><td></td><th scope="col">Secretária no consultório</th><th scope="col">Robô de agendamento</th><th scope="col">Sistema de agenda e prontuário</th><th scope="col" class="we">WMED</th></tr></thead>
+      <tbody><tr><th scope="row">Atende à noite e no fim de semana</th><td class="no">Não</td><td class="y">Sim</td><td class="no">Não</td><td class="y we">Sim</td></tr><tr><th scope="row">Conduz o interessado até a consulta marcada e paga</th><td class="h">Em parte</td><td class="h">Em parte</td><td class="no">Não</td><td class="y we">Sim</td></tr><tr><th scope="row">Volta a falar com quem parou de responder</th><td class="h">Em parte</td><td class="no">Não</td><td class="no">Não</td><td class="y we">Sim</td></tr><tr><th scope="row">Confirma, remarca e preenche o horário que vagou</th><td class="h">Em parte</td><td class="y">Sim</td><td class="h">Em parte</td><td class="y we">Sim</td></tr><tr><th scope="row">Manda orientações antes e depois da consulta</th><td class="h">Em parte</td><td class="no">Não</td><td class="no">Não</td><td class="y we">Sim</td></tr><tr><th scope="row">Acompanha o paciente entre as consultas</th><td class="no">Não</td><td class="no">Não</td><td class="no">Não</td><td class="y we">Sim</td></tr><tr><th scope="row">Mostra a evolução do tratamento num painel</th><td class="no">Não</td><td class="no">Não</td><td class="no">Não</td><td class="y we">Sim</td></tr><tr><th scope="row">Avisa do retorno e da receita acabando</th><td class="h">Em parte</td><td class="h">Em parte</td><td class="h">Em parte</td><td class="y we">Sim</td></tr></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="pharma" id="farmaceutica">
+  <div class="wrap pharma-grid">
+    <div>
+      <span class="opt-tag">Módulo opcional</span>
+      <h2>Uma farmacêutica clínica olhando os seus pacientes com você.</h2>
+      <p class="lead">Ela revisa os casos que a plataforma marcou, tira as dúvidas de remédio do paciente e deixa um recado para você no painel. A decisão continua sendo sua.</p>
+      <a class="more" href="perguntas.html#farmaceutica">Como funciona o módulo</a>
+    </div>
+    <div class="pharma-side">
+      <div class="pnote rv">
+        <div class="pnote-h"><span class="pd-av" style="background:#0a3f31">FC</span><div><b>Farmacêutica da clínica</b><small>recado para a Dra. Helena</small></div></div>
+        <p>Roberto Almeida contou que parou a sertralina por quatro dias porque sentiu enjoo. Orientei a tomar depois do café e não retomar sozinho. Sugiro uma conversa sua esta semana.</p>
+        <div class="pnote-a"><span class="chip warn">Revisar esta semana</span><span class="chip info">Aguardando você</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="founders-band" id="lista">
+  <div class="wrap founders">
+    <div>
+      <h2>Veja a WMED funcionando no seu consultório.</h2>
+      <p class="lead" style="margin-top:18px">A nossa equipe configura tudo com você.</p>
+      <ul class="plain know">
+        <li><b>Implantação feita por nós</b></li>
+        <li><b>Contato direto com os fundadores</b></li>
+        <li><b><em>+3.500</em> pacientes em tratamento na operação dos fundadores</b></li>
+        <li><b>Testada todos os dias na nossa própria operação</b></li>
+        <li><b>Réguas baseadas nas diretrizes de cada especialidade</b></li>
+      </ul>
+    </div>
+    <div class="form-card" id="formCard">
+<form id="form" novalidate>
+          <h3>Agende uma demonstração</h3>
+          <p class="form-sub">20 minutos por vídeo, com o sistema funcionando na tela.</p>
+          <div class="field">
+            <label for="f-nome">Seu nome</label>
+            <input type="text" id="f-nome" name="nome" autocomplete="name" maxlength="120" required>
+            <span class="err" id="e-nome"></span>
+          </div>
+          <div class="field">
+            <label for="f-esp">Especialidade</label>
+            <input type="text" id="f-esp" name="especialidade" list="esp-list" maxlength="80" autocomplete="off" required placeholder="Ex.: Psiquiatria, Odontologia, Fisioterapia">
+            <datalist id="esp-list">
+              <option value="Psiquiatria"><option value="Dermatologia"><option value="Clínica médica"><option value="Endocrinologia"><option value="Ginecologia"><option value="Cardiologia"><option value="Neurologia"><option value="Ortopedia"><option value="Pediatria"><option value="Odontologia"><option value="Fisioterapia"><option value="Nutrição"><option value="Psicologia"><option value="Clínica da dor">
+            </datalist>
+            <span class="err" id="e-esp"></span>
+          </div>
+          <div class="field">
+            <label for="f-zap">WhatsApp</label>
+            <input type="tel" id="f-zap" name="whatsapp" inputmode="numeric" autocomplete="tel-national" placeholder="(41) 99999-9999" maxlength="22" required>
+            <span class="err" id="e-zap"></span>
+          </div>
+          <div class="field">
+            <label for="f-mail">E-mail <span class="opt">(opcional)</span></label>
+            <input type="email" id="f-mail" name="email" autocomplete="email" maxlength="160">
+            <span class="err" id="e-mail"></span>
+          </div>
+          <fieldset class="field">
+            <legend>Quantos pacientes você atende por mês? <span class="opt">(opcional)</span></legend>
+            <div class="chips">
+              <label><input type="radio" name="tamanho" id="t1" value="ate_100"><span>Até 100</span></label>
+              <label><input type="radio" name="tamanho" id="t2" value="100_300"><span>100 a 300</span></label>
+              <label><input type="radio" name="tamanho" id="t3" value="300_800"><span>300 a 800</span></label>
+              <label><input type="radio" name="tamanho" id="t4" value="mais_800"><span>Mais de 800</span></label>
+            </div>
+          </fieldset>
+          <div class="hp" aria-hidden="true"><label for="f-emp">Empresa</label><input type="text" id="f-emp" name="empresa" tabindex="-1" autocomplete="off"></div>
+          <button class="btn btn-primary submit" type="submit" id="send">Quero ver funcionando</button>
+          <p class="legal">Ao enviar, você concorda com o <button type="button" class="linkish" data-open-privacy>aviso de privacidade</button>. Nenhum dado de paciente é pedido.</p>
+          <div id="formMsg" role="status" aria-live="polite"></div>
+        </form>
+    </div>
+  </div>
+</section>
+
+
+</main>
+<footer><div class="wrap">
+  <a class="logo" href="index.html">wmed<i>.</i></a>
+  <nav aria-label="Rodapé"><button type="button" class="linkish" style="color:var(--band-mute)" data-open-privacy>Aviso de privacidade</button><a href="perguntas.html">Perguntas</a></nav>
+  <span>Acompanhamento de pacientes para consultórios. 2026.</span>
+</div></footer>
+<div class="mbar" id="mbar"><a class="btn btn-primary" href="#lista">Quero ver funcionando</a></div>
+<dialog id="privacy" aria-labelledby="privacy-title">
+  <div class="dlg-head"><h3 id="privacy-title">Aviso de privacidade do pedido de demonstração</h3><button class="dlg-x" type="button" id="privacyClose" aria-label="Fechar">&times;</button></div>
+  <div class="dlg-body">
+    <p style="margin-top:14px">Versão de 1º de dezembro de 2026. Este aviso vale só para os pedidos de demonstração desta página.</p>
+    <h4>Quem cuida dos seus dados</h4>
+    <p>WMED Serviços Ltda., CNPJ 52.387.940/0001-89, com sede na Avenida Prefeito Osmar Cunha, 416, sala 1108, Centro, Florianópolis/SC, CEP 88015-100. Contato para qualquer assunto de privacidade: contato@weedmed.com.br.</p>
+    <h4>O que guardamos</h4>
+    <ul><li>Nome, especialidade e WhatsApp.</li><li>E-mail e tamanho do consultório, se você informar.</li><li>O link pelo qual você chegou, quando ele tiver identificação de campanha.</li><li>A data, a hora e a versão deste aviso no momento do envio.</li></ul>
+    <p>Não pedimos nenhum dado de paciente.</p>
+    <h4>Para que usamos</h4>
+    <p>Para falar com você sobre a WMED e a condição desta etapa, a seu pedido, antes de qualquer contratação (Lei 13.709/2018, art. 7º, V). Não vendemos nem emprestamos seus dados, e não mandamos propaganda de terceiros.</p>
+    <h4>Onde ficam e por quanto tempo</h4>
+    <p>Num banco de dados com acesso restrito, em servidores em São Paulo, operado pela Supabase. Guardamos por até 12 meses ou até você pedir para sair, o que vier primeiro.</p>
+    <h4>Seus direitos</h4>
+    <p>Você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados, ou para não receber mais contato, pelo contato acima ou respondendo a qualquer mensagem nossa. Também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+    <h4>Cookies</h4>
+    <p>Esta página não usa cookies de rastreamento nem de publicidade.</p>
+  </div>
+</dialog>
+
+
+<script src="site.js"></script><script src="painel.js"></script>
+</body>
+</html>
