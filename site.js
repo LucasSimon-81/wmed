@@ -1,4 +1,12 @@
 
+function origemDaUrl(){
+  try{ var p = new URLSearchParams(location.search); var parts=[];
+    ["ref","utm_source","utm_medium","utm_campaign"].forEach(function(k){ var v=p.get(k); if(v) parts.push(k+"="+v.slice(0,40)); });
+    return parts.length ? parts.join("&").slice(0,200) : null;
+  }catch(e){ return null; }
+}
+(function(){ var o=origemDaUrl(); if(o){ try{ sessionStorage.setItem("wmed_origem", o); }catch(e){} } })();
+
 (function(){
   "use strict";
   var API = "https://mmeacxrkrnjidjqdnoqb.supabase.co/rest/v1/lista_espera";
@@ -294,10 +302,9 @@
   zap.addEventListener("input", function(){ zap.value = fmtPhone(zap.value); });
   function setErr(input, errId, text){ var e=document.getElementById(errId); e.textContent = text||""; input.setAttribute("aria-invalid", text ? "true" : "false"); if(text) input.setAttribute("aria-describedby", errId); else input.removeAttribute("aria-describedby"); }
   function origin(){
-    try{ var p = new URLSearchParams(location.search); var parts=[];
-      ["ref","utm_source","utm_medium","utm_campaign"].forEach(function(k){ var v=p.get(k); if(v) parts.push(k+"="+v.slice(0,40)); });
-      return parts.length ? parts.join("&").slice(0,200) : null;
-    }catch(e){ return null; }
+    var atual = origemDaUrl();
+    if(atual) return atual;
+    try{ return sessionStorage.getItem("wmed_origem"); }catch(e){ return null; }
   }
   function showMsg(kind, text){ msg.textContent=""; if(!text) return; var d=el("div","form-msg "+kind,text); msg.appendChild(d); }
 
