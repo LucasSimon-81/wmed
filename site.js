@@ -405,7 +405,7 @@
       ["Interessado às 23h","Boa noite, Carlos. Aqui é a assistente do consultório do Dr. Rafael. A primeira consulta tem 50 minutos. Tenho horário amanhã às 8h ou na sexta às 18h. Qual fica melhor?"],
       ["Antes da consulta","Oi, Júlia. Sua consulta com a Dra. Helena é amanhã, às 14h. Traga os exames do último ano e a lista dos remédios que você usa. Posso confirmar a sua presença?"],
       ["Ajuste de dose","Bom dia, Roberto. Como o Dr. Paulo combinou na consulta, a partir de hoje a dose passa para um comprimido inteiro pela manhã. Qualquer dúvida, é só me escrever."],
-      ["Receita acabando","Oi, Ana. Pelas contas, sua caixa termina na sexta. Quer que eu peça à Dra. Helena a renovação da receita?"],
+      ["Receita vencendo","Oi, Ana. Pelas contas, sua caixa termina na sexta. Quer que eu peça à Dra. Helena a renovação da receita?"],
       ["Paciente sumiu","Oi, Pedro. Faz três semanas que não temos notícias suas. Como você está com o tratamento? Se preferir, a Dra. Helena pode te ver esta semana."]
     ];
     var cur = 0, tmr = null, auto = null;

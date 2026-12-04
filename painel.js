@@ -10,7 +10,7 @@
       m:[{k:"Ansiedade", ruim:"alto", v:[8,8,7,6,6,5,4,4], lim:8},{k:"Sono", ruim:"baixo", v:[3,3,4,5,6,6,7,7], lim:3}],
       falas:["Muita crise à noite.","Ainda acordo várias vezes.","Um pouco de enjoo de manhã.","Dormi duas noites inteiras.","Semana mais calma no trabalho.","Dor de cabeça leve de manhã.","Voltei a caminhar.","Me sinto bem melhor."],
       marcos:{1:"início do remédio",3:"dose ajustada"},
-      acoes:[{t:"Retorno sugerido em 14 dias", b:"Aprovar retorno", ok:"A secretária chamou a Mariana e está combinando o horário do retorno."},{t:"Receita acaba na sexta", b:"Renovar receita", ok:"Renovação registrada. A paciente recebe a receita pelo WhatsApp."}]},
+      acoes:[{t:"Retorno sugerido em 14 dias", b:"Aprovar retorno", ok:"A secretária chamou a Mariana e está combinando o horário do retorno."},{t:"Receita vence na sexta", b:"Renovar receita", ok:"Renovação registrada. A paciente recebe a receita pelo WhatsApp."}]},
     {id:"roberto", nome:"Roberto Almeida", ini:"RA", cor:"#4b2f93", idade:"52 anos", trat:"Depressão", desde:"em tratamento há 8 semanas", resp:"7 de 8", ult:"há 2 dias", prox:"sem retorno marcado", stc:"#b3312f",
       m:[{k:"Humor", ruim:"baixo", v:[3,4,5,5,6,5,4,3], lim:4},{k:"Energia", ruim:"baixo", v:[3,3,4,5,5,5,4,3], lim:3}],
       falas:["Sem vontade de nada.","Consegui trabalhar a semana toda.","Um pouco melhor.","Saí com meus filhos.","Semana boa.","Voltei a dormir mal.","Ando sem vontade de sair.","Parei de tomar uns dias."],
