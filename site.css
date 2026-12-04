@@ -700,20 +700,20 @@ html{scroll-behavior:smooth}
 
 /* linha do tempo das etapas (04/12) */
 .trilha{padding-bottom:clamp(40px,6vw,72px)}
-.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative;counter-reset:none}
-.tl::before{content:"";position:absolute;left:18px;right:18px;top:18px;height:2px;background:var(--green-line)}
-.tl > li{position:relative;display:grid;gap:8px;align-content:start}
-.tl-n{width:38px;height:38px;border-radius:50%;background:var(--surface);border:2px solid var(--green);color:var(--green-ink);display:grid;place-items:center;font-weight:700;position:relative;z-index:1;margin-bottom:8px}
-.tl h3{margin:0;font-size:1.2rem}
-.tl p{margin:0;color:var(--ink-2);font-size:.98rem;line-height:1.45}
-.tl ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}
-.tl ul li{font-size:.86rem;color:var(--green-ink);font-weight:600}
+.etp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;position:relative;counter-reset:none}
+.etp::before{content:"";position:absolute;left:18px;right:18px;top:18px;height:2px;background:var(--green-line)}
+.etp > li{position:relative;display:grid;gap:8px;align-content:start}
+.etp-n{width:38px;height:38px;border-radius:50%;background:var(--surface);border:2px solid var(--green);color:var(--green-ink);display:grid;place-items:center;font-weight:700;position:relative;z-index:1;margin-bottom:8px}
+.etp h3{margin:0;font-size:1.2rem}
+.etp p{margin:0;color:var(--ink-2);font-size:.98rem;line-height:1.45}
+.etp ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}
+.etp ul li{font-size:.86rem;color:var(--green-ink);font-weight:600}
 @media (max-width:860px){
-  .tl{grid-template-columns:minmax(0,1fr);gap:22px}
-  .tl::before{left:18px;right:auto;top:18px;bottom:18px;width:2px;height:auto}
-  .tl > li{grid-template-columns:38px minmax(0,1fr);column-gap:16px}
-  .tl > li > :not(.tl-n){grid-column:2}
-  .tl-n{grid-row:1 / span 3;margin:0}
+  .etp{grid-template-columns:minmax(0,1fr);gap:22px}
+  .etp::before{left:18px;right:auto;top:18px;bottom:18px;width:2px;height:auto}
+  .etp > li{grid-template-columns:38px minmax(0,1fr);column-gap:16px}
+  .etp > li > :not(.etp-n){grid-column:2}
+  .etp-n{grid-row:1 / span 3;margin:0}
 }
 
 /* conversa no celular */
