@@ -427,4 +427,9 @@
       var t0=null; function f(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/1400); var e=1-Math.pow(1-p,3); tick.textContent=Math.round(36*e)+"%"; if(p<1) requestAnimationFrame(f); }
       requestAnimationFrame(f); }, {threshold:.6}); tob.observe(tick);
   }
+  // link de outra página com #item: desce até o item depois que a página monta
+  if (location.hash.length > 1) {
+    var alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (alvo) setTimeout(function(){ alvo.scrollIntoView({block:"start"}); }, 60);
+  }
 })();
