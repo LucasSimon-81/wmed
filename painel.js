@@ -10,7 +10,7 @@
       m:[{k:"Ansiedade", ruim:"alto", v:[8,8,7,6,6,5,4,4], lim:8},{k:"Sono", ruim:"baixo", v:[3,3,4,5,6,6,7,7], lim:3}],
       falas:["Muita crise à noite.","Ainda acordo várias vezes.","Um pouco de enjoo de manhã.","Dormi duas noites inteiras.","Semana mais calma no trabalho.","Dor de cabeça leve de manhã.","Voltei a caminhar.","Me sinto bem melhor."],
       marcos:{1:"início do remédio",3:"dose ajustada"},
-      acoes:[{t:"Retorno sugerido em 14 dias", b:"Aprovar retorno", ok:"A secretária chamou a Mariana e está combinando o horário do retorno."},{t:"Receita vence na sexta", b:"Renovar receita", ok:"Renovação registrada. A paciente recebe a receita pelo WhatsApp."}]},
+      acoes:[{rot:"Retorno", t:"Retorno sugerido em ", d:14, ops:[7,14,21,30,45,60], b:"Aprovar retorno", ok:"A secretária chamou a Mariana para marcar o retorno perto de {data}, nos horários livres da sua agenda."},{t:"Receita vence na sexta", b:"Renovar receita", ok:"Renovação registrada. A paciente recebe a receita pelo WhatsApp."}]},
     {id:"roberto", nome:"Roberto Almeida", ini:"RA", cor:"#4b2f93", idade:"52 anos", trat:"Depressão", desde:"em tratamento há 8 semanas", resp:"7 de 8", ult:"há 2 dias", prox:"sem retorno marcado", stc:"#b3312f",
       m:[{k:"Humor", ruim:"baixo", v:[3,4,5,5,6,5,4,3], lim:4},{k:"Energia", ruim:"baixo", v:[3,3,4,5,5,5,4,3], lim:3}],
       falas:["Sem vontade de nada.","Consegui trabalhar a semana toda.","Um pouco melhor.","Saí com meus filhos.","Semana boa.","Voltei a dormir mal.","Ando sem vontade de sair.","Parei de tomar uns dias."],
@@ -20,9 +20,9 @@
       m:[{k:"Dor", ruim:"alto", v:[8,7,7,6,5,5,4,3], lim:8},{k:"Movimento", ruim:"baixo", v:[2,3,3,4,5,6,6,7], lim:2}],
       falas:["Não consigo ficar sentada.","Dói ao levantar da cama.","Fiz os exercícios 3 dias.","Consegui ir ao mercado.","Dor só no fim do dia.","Fiz os exercícios 5 dias.","Voltei para a hidroginástica.","Quase sem dor."],
       marcos:{1:"início do tratamento",4:"novo exercício"},
-      acoes:[{t:"Reavaliação de 60 dias", b:"Marcar reavaliação", ok:"A secretária chamou a Beatriz e está combinando o horário da reavaliação."}]}
+      acoes:[{rot:"Reavaliação de 2 meses", sel:"Reavaliação em", t:"Reavaliação de 2 meses sugerida em ", d:7, ops:[7,14,21,30], b:"Marcar reavaliação", ok:"A secretária chamou a Beatriz para marcar a reavaliação perto de {data}, nos horários livres da sua agenda."}]}
   ];
-  var st = {view:"pacientes", p:0, m:0, w:7, lim:null, feitas:{}, slot:null, conv:0, lidas:{}, humano:{}, enviadas:{}, regua:0, reguaOn:{}, cobr:{}, cfg:{}};
+  var st = {view:"pacientes", p:0, m:0, w:7, lim:null, feitas:{}, slot:null, conv:0, lidas:{}, humano:{}, enviadas:{}, regua:0, reguaOn:{}, cobr:{}, cfg:{}, prazo:{}, editPrazo:{}};
   var W=440,H=210,L=28,R=22,T=16,B=28;
   function X(i){ return L + i*(W-L-R)/7; } function Y(v){ return T + (10-v)*(H-T-B)/10; }
 
@@ -209,9 +209,20 @@
     pd.appendChild(main);
 
     var act=el("div","pd-act"); act.appendChild(el("b","pd-acth","Precisa de você"));
+    // prazo sugerido que o médico aprova como está ou altera (04/12, comentário do Lucas)
+    function dias(n){ return n===30?"1 mês":n===60?"2 meses":n+" dias"; }
     p.acoes.forEach(function(a,i){ var key=p.id+i, bx=el("div","pd-card");
-      if(st.feitas[key]){ bx.classList.add("done"); bx.appendChild(el("p",null,a.ok)); var u=el("button","pd-undo","Desfazer"); u.type="button"; u.addEventListener("click",function(){ delete st.feitas[key]; draw(); }); bx.appendChild(u); }
-      else { bx.appendChild(el("p",null,a.t)); var b=el("button","pd-btn",a.b); b.type="button"; b.addEventListener("click",function(){ st.feitas[key]=1; draw(); }); bx.appendChild(b); }
+      var n = a.d ? (st.prazo[key]||a.d) : 0;
+      if(st.feitas[key]){ bx.classList.add("done"); bx.appendChild(el("p",null, a.d ? a.ok.replace("{data}", fmt(new Date(Date.now()+n*864e5),{day:"numeric",month:"long"})) : a.ok)); var u=el("button","pd-undo","Desfazer"); u.type="button"; u.addEventListener("click",function(){ delete st.feitas[key]; draw(); }); bx.appendChild(u); }
+      else {
+        if(a.d && n!==a.d){ var tx=el("p"); tx.appendChild(document.createTextNode(a.rot+" em "+dias(n))); tx.appendChild(el("small","pd-sug","A sugestão era "+dias(a.d)+".")); bx.appendChild(tx); }
+        else bx.appendChild(el("p",null, a.d ? a.t+dias(n) : a.t));
+        if(a.d && st.editPrazo[key]){ var lb=el("label","pd-sel"); lb.appendChild(el("small",null,a.sel||a.rot+" em")); var se=el("select"); se.id="prazo-"+key;
+          a.ops.forEach(function(o){ var op=el("option",null,dias(o)+(o===a.d?" (sugestão)":"")); op.value=String(o); if(o===n) op.selected=true; se.appendChild(op); });
+          se.addEventListener("change",function(){ st.prazo[key]=+se.value; draw(); var q=document.getElementById("prazo-"+key); if(q) q.focus(); }); lb.appendChild(se); bx.appendChild(lb); }
+        var b=el("button","pd-btn",a.b); b.type="button"; b.addEventListener("click",function(){ st.feitas[key]=1; delete st.editPrazo[key]; draw(); }); bx.appendChild(b);
+        if(a.d && !st.editPrazo[key]){ var al=el("button","pd-undo","Alterar prazo"); al.type="button"; al.addEventListener("click",function(){ st.editPrazo[key]=1; draw(); var q=document.getElementById("prazo-"+key); if(q) q.focus(); }); bx.appendChild(al); }
+      }
       act.appendChild(bx); });
     act.appendChild(el("small","pd-fine","O sistema organiza e avisa. A decisão é sempre sua."));
     pd.appendChild(act); body.appendChild(pd); root.appendChild(body);
