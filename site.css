@@ -741,6 +741,7 @@ html{scroll-behavior:smooth}
 .pd-msg p{margin:0;font-size:.88rem;color:var(--ink)}
 @media (max-width:620px){.pd-cfgrow{grid-template-columns:minmax(0,1fr)}}
 .pd-sug{display:block;margin-top:2px;color:var(--mute);font-size:.78rem}
+details[id],section[id]{scroll-margin-top:84px}
 
 /* conversa no celular */
 .phone{width:300px;max-width:100%;height:610px;border-radius:46px;background:#0a0912;padding:11px;box-shadow:0 0 0 1px #2a2640,0 30px 80px -20px rgba(0,0,0,.8),inset 0 0 0 2px #1b1830;position:relative}
