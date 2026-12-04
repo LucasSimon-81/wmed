@@ -729,6 +729,18 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){.hl{animation:none;background-position:50% 0}}
 @media print{.hl{color:var(--green-ink);-webkit-text-fill-color:currentColor;background:none}}
 
+/* painel: configuração das perguntas pelo WhatsApp (04/12) */
+.pd-cfgrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.pd-sel{display:grid;gap:4px}
+.pd-sel small{color:var(--mute);font-size:.78rem}
+.pd-sel select{font:inherit;font-size:.9rem;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.pd-sel select:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.pd-cfgres{margin:12px 0 0;font-size:.9rem;color:var(--ink-2)}
+.pd-msg{margin-top:12px;padding:10px 12px;background:#e7f7ee;border-radius:10px 10px 10px 2px;max-width:46ch}
+.pd-msg small{display:block;color:var(--green-ink);font-size:.74rem;font-weight:600;margin-bottom:2px}
+.pd-msg p{margin:0;font-size:.88rem;color:var(--ink)}
+@media (max-width:620px){.pd-cfgrow{grid-template-columns:minmax(0,1fr)}}
+
 /* conversa no celular */
 .phone{width:300px;max-width:100%;height:610px;border-radius:46px;background:#0a0912;padding:11px;box-shadow:0 0 0 1px #2a2640,0 30px 80px -20px rgba(0,0,0,.8),inset 0 0 0 2px #1b1830;position:relative}
 .phone::before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:88px;height:24px;border-radius:20px;background:#0a0912;z-index:3}

@@ -22,7 +22,7 @@
       marcos:{1:"início do tratamento",4:"novo exercício"},
       acoes:[{t:"Reavaliação de 60 dias", b:"Marcar reavaliação", ok:"A secretária chamou a Beatriz e está combinando o horário da reavaliação."}]}
   ];
-  var st = {view:"pacientes", p:0, m:0, w:7, lim:null, feitas:{}, slot:null, conv:0, lidas:{}, humano:{}, enviadas:{}, regua:0, reguaOn:{}, cobr:{}};
+  var st = {view:"pacientes", p:0, m:0, w:7, lim:null, feitas:{}, slot:null, conv:0, lidas:{}, humano:{}, enviadas:{}, regua:0, reguaOn:{}, cobr:{}, cfg:{}};
   var W=440,H=210,L=28,R=22,T=16,B=28;
   function X(i){ return L + i*(W-L-R)/7; } function Y(v){ return T + (10-v)*(H-T-B)/10; }
 
@@ -187,7 +187,26 @@
     var rg=el("input"); rg.type="range"; rg.min="1"; rg.max="9"; rg.step="1"; rg.value=String(st.lim); rg.id="pd-lim"; rg.setAttribute("aria-label","Limite de alerta para "+m.k.toLowerCase());
     rg.addEventListener("input",function(){ st.lim=+rg.value; draw(); var n=document.getElementById("pd-lim"); if(n) n.focus(); }); lim.appendChild(rg);
     lim.appendChild(el("small",null, fora ? "Com esse limite, você teria sido avisado em "+fora+(fora===1?" semana.":" semanas.") : "Com esse limite, nenhum aviso neste período."));
-    box.appendChild(lim); main.appendChild(box); pd.appendChild(main);
+    box.appendChild(lim); main.appendChild(box);
+
+    // como o médico configura as perguntas pelo WhatsApp (04/12)
+    var cf=st.cfg[p.id]||(st.cfg[p.id]={freq:7,dur:90,hora:"19h"});
+    var cb=el("div","pd-box pd-cfg"); var ch=el("div","pd-boxh"); ch.appendChild(el("b",null,"Perguntas pelo WhatsApp")); ch.appendChild(el("span","chip ok","Ligado")); cb.appendChild(ch);
+    var row=el("div","pd-cfgrow");
+    function campo(rot, chave, ops){ var lb=el("label","pd-sel"); lb.appendChild(el("small",null,rot)); var se=el("select"); se.id="cfg-"+chave; ops.forEach(function(o){ var op=el("option",null,o[1]); op.value=String(o[0]); if(String(cf[chave])===String(o[0])) op.selected=true; se.appendChild(op); });
+      se.addEventListener("change",function(){ cf[chave]= chave==="hora" ? se.value : +se.value; draw(); var n=document.getElementById("cfg-"+chave); if(n) n.focus(); }); lb.appendChild(se); row.appendChild(lb); }
+    campo("Perguntar a cada","freq",[[3,"3 dias"],[7,"7 dias"],[15,"15 dias"],[30,"30 dias"]]);
+    campo("Durante","dur",[[30,"1 mês"],[90,"3 meses"],[180,"6 meses"]]);
+    campo("Horário","hora",[["9h","9h da manhã"],["13h","13h"],["19h","19h"]]);
+    cb.appendChild(row);
+    var hoje=new Date(), prox=new Date(hoje.getTime()+cf.freq*864e5), fim=new Date(hoje.getTime()+cf.dur*864e5);
+    var fmt=function(d,o){ return new Intl.DateTimeFormat("pt-BR",Object.assign({timeZone:"America/Sao_Paulo"},o)).format(d); };
+    var n1=p.nome.split(" ")[0], qtd=Math.floor(cf.dur/cf.freq);
+    cb.appendChild(el("p","pd-cfgres", n1+" recebe "+qtd+" perguntas até "+fmt(fim,{day:"numeric",month:"long"})+". A próxima sai "+fmt(prox,{weekday:"long",day:"numeric",month:"numeric"})+", às "+cf.hora+"."));
+    var msg=el("div","pd-msg"); msg.appendChild(el("small",null,"Como "+n1+" recebe"));
+    msg.appendChild(el("p",null,n1+", passando para saber como foi a sua semana com o tratamento. De 0 a 10, como está "+(p.m[0].k==="Dor"?"a sua dor":p.m[0].k==="Humor"?"o seu humor":"a sua "+p.m[0].k.toLowerCase())+"? E "+(p.m[1].k==="Sono"?"o sono":p.m[1].k==="Energia"?"a energia":"o "+p.m[1].k.toLowerCase())+"?"));
+    cb.appendChild(msg); main.appendChild(cb);
+    pd.appendChild(main);
 
     var act=el("div","pd-act"); act.appendChild(el("b","pd-acth","Precisa de você"));
     p.acoes.forEach(function(a,i){ var key=p.id+i, bx=el("div","pd-card");
