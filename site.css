@@ -718,6 +718,8 @@ html{scroll-behavior:smooth}
 .etp ul a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:28px;border-bottom:1px solid var(--green-line)}
 .etp ul a::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg)}
 .etp ul a:hover,.etp ul a:focus-visible{color:var(--green);border-bottom-color:currentColor}
+.facts .cw{margin:14px 0 12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);color:#e8f3ee;font-size:.95rem;line-height:1.45}
+.facts .cw b{display:block;color:var(--green);font-size:.82rem;margin-bottom:2px}
 
 /* conversa no celular */
 .phone{width:300px;max-width:100%;height:610px;border-radius:46px;background:#0a0912;padding:11px;box-shadow:0 0 0 1px #2a2640,0 30px 80px -20px rgba(0,0,0,.8),inset 0 0 0 2px #1b1830;position:relative}
