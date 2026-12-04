@@ -204,7 +204,7 @@
     var n1=p.nome.split(" ")[0], qtd=Math.floor(cf.dur/cf.freq);
     cb.appendChild(el("p","pd-cfgres", n1+" recebe "+qtd+" perguntas até "+fmt(fim,{day:"numeric",month:"long"})+". A próxima sai "+fmt(prox,{weekday:"long",day:"numeric",month:"numeric"})+", às "+cf.hora+"."));
     var msg=el("div","pd-msg"); msg.appendChild(el("small",null,"Como "+n1+" recebe"));
-    msg.appendChild(el("p",null,n1+", passando para saber como foi a sua semana com o tratamento. De 0 a 10, como está "+(p.m[0].k==="Dor"?"a sua dor":p.m[0].k==="Humor"?"o seu humor":"a sua "+p.m[0].k.toLowerCase())+"? E "+(p.m[1].k==="Sono"?"o sono":p.m[1].k==="Energia"?"a energia":"o "+p.m[1].k.toLowerCase())+"?"));
+    msg.appendChild(el("p",null,n1+", passando para saber como "+({3:"estão estes dias",7:"foi a sua semana",15:"foram estes 15 dias",30:"foi o seu mês"}[cf.freq])+" com o tratamento. De 0 a 10, como está "+(p.m[0].k==="Dor"?"a sua dor":p.m[0].k==="Humor"?"o seu humor":"a sua "+p.m[0].k.toLowerCase())+"? E "+(p.m[1].k==="Sono"?"o sono":p.m[1].k==="Energia"?"a energia":"o "+p.m[1].k.toLowerCase())+"?"));
     cb.appendChild(msg); main.appendChild(cb);
     pd.appendChild(main);
 
