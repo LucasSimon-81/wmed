@@ -6,7 +6,7 @@
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function s(t,a){ var e=document.createElementNS(NS,t); for(var k in a) e.setAttribute(k,a[k]); return e; }
   var P = [
-    {id:"mariana", nome:"Mariana Souza", ini:"MS", cor:"#0f5c49", idade:"34 anos", trat:"Ansiedade e insônia", desde:"em tratamento há 8 semanas", resp:"8 de 8", ult:"hoje, 9h04", prox:"16 de dezembro", stc:"#00b383",
+    {id:"mariana", nome:"Mariana Souza", ini:"MS", cor:"#0f5c49", idade:"34 anos", trat:"Ansiedade e insônia", desde:"em tratamento há 8 semanas", resp:"8 de 8", ult:"hoje, 9h04", prox:"28 de dezembro", stc:"#00b383",
       m:[{k:"Ansiedade", ruim:"alto", v:[8,8,7,6,6,5,4,4], lim:8},{k:"Sono", ruim:"baixo", v:[3,3,4,5,6,6,7,7], lim:3}],
       falas:["Muita crise à noite.","Ainda acordo várias vezes.","Um pouco de enjoo de manhã.","Dormi duas noites inteiras.","Semana mais calma no trabalho.","Dor de cabeça leve de manhã.","Voltei a caminhar.","Me sinto bem melhor."],
       marcos:{1:"início do remédio",3:"dose ajustada"},
@@ -28,7 +28,7 @@
 
 
   /* ---------- dados das outras telas (fictícios) ---------- */
-  var DIAS=["Seg 15","Ter 16","Qua 17","Qui 18","Sex 19"], HORAS=["8h","9h","10h","11h","14h","15h","16h"];
+  var DIAS=["Seg 14","Ter 15","Qua 16","Qui 17","Sex 18"], HORAS=["8h","9h","10h","11h","14h","15h","16h"];
   var AG=[
     {d:0,h:0,n:"Paulo Ribeiro",t:"Retorno, hipertensão",st:"Confirmado",pg:"Pago"},
     {d:0,h:1,n:"Mariana Souza",t:"Retorno, ansiedade",st:"Confirmado",pg:"Pago"},
@@ -46,9 +46,9 @@
   ];
   var CONV=[
     {n:"Carla Mendes",ini:"CM",cor:"#9a4f0c",nova:true,est:"Secretária conduzindo",msgs:[["p","Oi, não vou conseguir ir amanhã às 15h."],["ia","Sem problema, Carla. Tenho quinta às 10h ou sexta às 16h. Qual fica melhor?"],["p","Sexta às 16h."],["ia","Pronto, sexta às 16h. O horário de amanhã foi oferecido para a fila de encaixe."]]},
-    {n:"Roberto Almeida",ini:"RA",cor:"#4b2f93",nova:true,est:"Precisa de você",msgs:[["ia","Oi, Roberto. Como você está com o tratamento esta semana?"],["p","Parei de tomar uns dias, estava me sentindo estranho."],["ia","Obrigada por contar. Vou passar para a farmacêutica da clínica, que te ajuda com isso agora."],["fc","Oi, Roberto, aqui é a farmacêutica da clínica. O enjoo costuma melhorar tomando depois do café. Não volte a tomar por conta própria: já deixei um recado para a Dra. Helena, ela fala com você esta semana."]]},
+    {n:"Roberto Almeida",ini:"RA",cor:"#4b2f93",nova:true,est:"Precisa de você",msgs:[["ia","Oi, Roberto. Como você está com o tratamento esta semana?"],["p","Parei de tomar uns dias, estava me sentindo estranho."],["ia","Obrigada por contar. Vou passar para a farmacêutica da clínica, que te ajuda com isso agora."],["fc","Oi, Roberto, aqui é a farmacêutica da clínica. O enjoo costuma melhorar tomando depois do café. Já deixei um recado para a Dra. Helena sobre esses dias sem o remédio, e ela fala com você esta semana para dizer como seguir."]]},
     {n:"Interessado novo",ini:"?",cor:"#3a403e",nova:true,est:"Secretária conduzindo",msgs:[["p","Boa noite, a doutora atende convênio?"],["ia","Boa noite. A Dra. Helena atende particular, com recibo para pedir reembolso ao seu plano. A primeira consulta tem 60 minutos. Quer ver os horários desta semana?"],["p","Quero, de manhã se der."],["ia","Tenho terça às 9h e quinta às 10h."]]},
-    {n:"Mariana Souza",ini:"MS",cor:"#0f5c49",nova:false,est:"Resolvida",msgs:[["ia","Mariana, a Dra. Helena viu suas respostas e quer te ver em duas semanas. Marco para o dia 29?"],["p","Pode marcar, obrigada!"],["ia","Marcado: segunda, dia 29, às 9h."]]}
+    {n:"Mariana Souza",ini:"MS",cor:"#0f5c49",nova:false,est:"Resolvida",msgs:[["ia","Mariana, a Dra. Helena viu suas respostas e quer te ver em duas semanas. Marco para o dia 28?"],["p","Pode marcar, obrigada!"],["ia","Marcado: segunda, dia 28, às 9h."]]}
   ];
   var FIN=[["Paulo Ribeiro","Retorno",300,"Pago"],["Mariana Souza","Retorno",300,"Pago"],["Rafael Torres","Primeira consulta",450,"Pago"],["Júlia Ferraz","Primeira consulta",450,"Pago"],["Carla Mendes","Retorno",300,"Pendente"],["Roberto Almeida","Consulta",450,"Pendente"],["Ana Costa","Retorno",300,"Pago"],["Lucas Prado","Primeira consulta",450,"Pago"]];
   var REG=[

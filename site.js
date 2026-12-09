@@ -32,7 +32,7 @@ function origemDaUrl(){
         {t:"msg", side:"them", time:"23:14", text:"Combinado. Para garantir o horário, o pagamento pode ser por Pix ou cartão:"},
         {t:"pay", side:"them", time:"23:14"},
         {t:"evt", text:"Pagamento confirmado às 23:15", note:2},
-        {t:"msg", side:"them", time:"23:15", text:"Pronto, segunda às 19h, online. No domingo te mando o link da sala e, duas horas antes, um lembrete. Se precisar mudar, é só me falar por aqui."},
+        {t:"msg", side:"them", time:"23:15", text:"Pronto, segunda às 19h, online. No domingo te mando um lembrete e, na segunda, 10 minutos antes, o link da sala. Se precisar mudar, é só me falar por aqui."},
         {t:"evt", text:"Consulta marcada na agenda da Dra. Helena", note:3}
       ]
     },
@@ -57,7 +57,7 @@ function origemDaUrl(){
         {t:"msg", side:"them", time:"20:05", text:"Mariana, que bom que você fez a consulta hoje. Aqui está a receita que a Dra. Helena assinou:"},
         {t:"rx", side:"them", time:"20:05", note:0},
         {t:"msg", side:"them", time:"20:06", text:"Orientações da Dra. Helena para o começo do tratamento:\n1. Tome o comprimido pela manhã, depois do café.\n2. Nos primeiros dias pode dar um pouco de enjoo. Costuma passar.\n3. Evite bebida alcoólica.", note:1},
-        {t:"msg", side:"them", time:"20:06", text:"Seu retorno já está marcado para daqui a 30 dias. Em 7 dias te mando três perguntas rápidas sobre como você está."},
+        {t:"msg", side:"them", time:"20:06", text:"Perto dos 30 dias te chamo para marcar o retorno. Em 7 dias te mando três perguntas rápidas sobre como você está."},
         {t:"msg", side:"me", time:"20:11", text:"Posso tomar junto com o meu remédio de pressão?"},
         {t:"msg", side:"them", time:"20:11", text:"Essa pergunta precisa da Dra. Helena. Já passei para ela, com a sua mensagem, e ela te responde por aqui.", note:2},
         {t:"evt", text:"Dra. Helena recebeu a dúvida da Mariana"}
@@ -112,11 +112,11 @@ function origemDaUrl(){
     if(s.t==="rx"){
       var b2=el("div","bub "+s.side); b2.style.padding="4px";
       var rx=el("div","rx");
-      var h=el("div","rx-h"); h.appendChild(el("b",null,"RECEITUÁRIO")); h.appendChild(el("span",null,"Curitiba, 02/12/2026")); rx.appendChild(h);
+      var h=el("div","rx-h"); h.appendChild(el("b",null,"RECEITUÁRIO")); h.appendChild(el("span",null,"Curitiba, 30/11/2026")); rx.appendChild(h);
       rx.appendChild(el("p",null,"Dra. Helena Prado, CRM-PR 00000"));
       rx.appendChild(el("p",null,"Paciente: Mariana S."));
       var d=el("p","drug"); d.appendChild(el("span",null,"Sertralina 50 mg")); d.appendChild(el("span",null,"1 caixa")); rx.appendChild(d);
-      rx.appendChild(el("p",null,"Tomar 1 comprimido pela manhã. Uso contínuo."));
+      rx.appendChild(el("p",null,"Tomar ½ comprimido pela manhã por 14 dias. Depois, 1 comprimido. Uso contínuo."));
       rx.appendChild(svg('<svg viewBox="0 0 90 22" fill="none" aria-hidden="true"><path d="M2 16c6-10 9-12 11-6s-1 9 3 3 7-11 9-4-2 8 3 2 9-8 12-3 4 5 9 1 8-5 12-3 6 2 10 0 8-3 15-2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>'));
       b2.appendChild(rx); return stamp(b2, s.time);
     }
@@ -189,7 +189,7 @@ function origemDaUrl(){
       alerta:["Vômito que não para ou dor forte na barriga: aviso na hora e orientação de ir ao pronto-socorro","Peso parado pelo tempo que você definir, ou duas semanas sem responder","Receita perto de vencer ou caneta acabando sem retorno marcado"]}]},
   {k:"psiq", nome:"Psiquiatria", casos:[
     {n:"Ansiedade e insônia", dor:"Nas duas primeiras semanas o remédio ainda não fez efeito, e às vezes a ansiedade até piora. O paciente pensa em parar sem te contar. E o remédio de dormir, que era para poucas semanas, vai ficando.",
-      regua:[["Dia 1","Como tomar, com as palavras da sua receita, e o que você explicou sobre o tempo até o efeito"],["Dia 5","Como foram os primeiros dias? Algum efeito incomodando?"],["Dia 14","Sono e ansiedade, de 0 a 10, ou no questionário que você escolher"],["Dia 21","O remédio acaba em 9 dias. Receita controlada pede consulta: horários para escolher"],["Dia 30","Retorno marcado, com as respostas do mês em gráfico"]],
+      regua:[["Dia 1","Como tomar, com as palavras da sua receita, e o que você explicou sobre o tempo até o efeito"],["Dia 5","Como foram os primeiros dias? Algum efeito incomodando?"],["Dia 14","Sono e ansiedade, de 0 a 10, ou no questionário que você escolher"],["Dia 21","O remédio acaba em 9 dias. Para a nova receita: horários para escolher"],["Dia 30","Retorno marcado, com as respostas do mês em gráfico"]],
       alerta:["Fala em morrer ou em se machucar: aviso na hora, e o paciente recebe o CVV 188 e o SAMU 192","Ansiedade 8 ou mais em duas respostas seguidas, ou efeito que você marcou como importante","Parou o remédio ou mudou a dose por conta própria, ou 10 dias sem responder"]},
     {n:"Depressão", dor:"Nas primeiras semanas não sente melhora e quer desistir. No segundo mês melhora, acha que não precisa mais e para por conta própria.",
       regua:[["Dia 3","Como foram os primeiros dias com a medicação?"],["Dia 10","O que você explicou sobre o tempo até o efeito, com as suas palavras"],["A cada 2 semanas","Humor e energia, no questionário que você escolher, como o PHQ-9"],["Dia 45","Está tomando todos os dias? Lembrete do que você orientou sobre não parar sozinho"],["Dia 60","Retorno marcado, com a evolução em gráfico"]],
